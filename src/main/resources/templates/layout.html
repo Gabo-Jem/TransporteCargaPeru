@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Transporte Perú | Sistema Analítico</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <h2>TRANSPORTE PERÚ</h2>
+            <p>Sistema de Gestión Analítica</p>
+        </div>
+
+        <div class="sidebar-section">Principal</div>
+
+        <a th:href="@{/}"
+           th:classappend="${pagina == 'inicio'} ? 'active'">
+            <span>▦ &nbsp; Dashboard</span>
+        </a>
+
+        <div class="sidebar-section">Gestión</div>
+
+        <a th:href="@{/viajes}"
+           th:classappend="${pagina == 'viajes'} ? 'active'">
+            <span>🚚 &nbsp; Viajes</span>
+        </a>
+
+        <a th:href="@{/analisis}">
+            <span>📊</span>
+            Análisis con Spark
+        </a>
+
+        <a href="#">
+            <span>🏢 &nbsp; Empresas</span>
+        </a>
+
+        <a href="#">
+            <span>👥 &nbsp; Conductores</span>
+        </a>
+
+        <a href="#">
+            <span>🚛 &nbsp; Vehículos</span>
+        </a>
+
+        <a href="#">
+            <span>📦 &nbsp; Mercancías</span>
+        </a>
+
+        <div class="sidebar-section">Análisis</div>
+
+        <a href="#">
+            <span>📊 &nbsp; Estadísticas</span>
+        </a>
+
+        <a href="#">
+            <span>📈 &nbsp; Reportes</span>
+        </a>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <h2 th:text="${titulo}">
+                Panel de control
+            </h2>
+
+            <div class="user-info">
+                Administrador &nbsp; | &nbsp; Transporte Perú
+            </div>
+
+        </header>
+
+        <section class="page-content">
+
+            <div th:if="${pagina == 'inicio'}">
+                <div th:replace="~{inicio :: contenido}"></div>
+            </div>
+
+            <div th:if="${pagina == 'viajes'}">
+                <div th:replace="~{viajes/listar :: contenido}"></div>
+            </div>
+
+            <div th:if="${pagina == 'formulario'}">
+                <div th:replace="~{viajes/formulario :: contenido}"></div>
+            </div>
+
+            <div th:if="${pagina == 'analisis'}">
+                <div th:replace="~{analisis :: contenido}"></div>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

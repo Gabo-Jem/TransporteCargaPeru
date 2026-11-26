@@ -1,0 +1,181 @@
+
+<div th:fragment="contenido">
+
+    <style>
+        .form-contenedor {
+            max-width: 850px;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        .form-contenedor h1 {
+            margin-bottom: 8px;
+            font-size: 25px;
+            color: #1e293b;
+        }
+
+        .descripcion {
+            color: #64748b;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .formulario {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .campo {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .campo-completo {
+            grid-column: span 2;
+        }
+
+        .campo label {
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .campo input, .campo select {
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .campo input:focus, .campo select:focus {
+            border-color: #2563eb;
+        }
+
+        .botones {
+            grid-column: span 2;
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .botones button, .cancelar {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .botones button {
+            background: #2563eb;
+            color: white;
+        }
+
+        .botones button:hover {
+            background: #1d4ed8;
+        }
+
+        .cancelar {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        @media (max-width: 600px) {
+            .formulario {
+                grid-template-columns: 1fr;
+            }
+
+            .campo-completo, .botones {
+                grid-column: span 1;
+            }
+        }
+    </style>
+
+    <div class="form-contenedor">
+
+        <h1>Registrar nuevo viaje</h1>
+
+        <p class="descripcion">
+            Ingresa la información del transporte de carga.
+        </p>
+
+        <form th:action="@{/viajes/guardar}"
+              th:object="${viaje}"
+              method="post"
+              class="formulario">
+
+            <div class="campo">
+                <label>Código del viaje</label>
+                <input type="text" th:field="*{codigoViaje}"
+                       placeholder="Ejemplo: VJ-001" required>
+            </div>
+
+            <div class="campo">
+                <label>Empresa de transporte</label>
+                <input type="text" th:field="*{empresa}"
+                       placeholder="Nombre de la empresa" required>
+            </div>
+
+            <div class="campo">
+                <label>Origen</label>
+                <input type="text" th:field="*{origen}"
+                       placeholder="Ejemplo: Lima" required>
+            </div>
+
+            <div class="campo">
+                <label>Destino</label>
+                <input type="text" th:field="*{destino}"
+                       placeholder="Ejemplo: Arequipa" required>
+            </div>
+
+            <div class="campo">
+                <label>Fecha de salida</label>
+                <input type="date" th:field="*{fechaSalida}" required>
+            </div>
+
+            <div class="campo">
+                <label>Fecha de llegada</label>
+                <input type="date" th:field="*{fechaLlegada}" required>
+            </div>
+
+            <div class="campo">
+                <label>Toneladas transportadas</label>
+                <input type="number" step="0.01"
+                       min="0" th:field="*{toneladasTransportadas}"
+                       placeholder="Ejemplo: 18.50" required>
+            </div>
+
+            <div class="campo">
+                <label>Distancia (km)</label>
+                <input type="number" step="0.01"
+                       min="0" th:field="*{distanciaKm}"
+                       placeholder="Ejemplo: 765" required>
+            </div>
+
+            <div class="campo campo-completo">
+                <label>Estado del viaje</label>
+                <select th:field="*{estado}" required>
+                    <option value="">Seleccionar estado</option>
+                    <option value="Pendiente">Pendiente</option>
+                    <option value="En tránsito">En tránsito</option>
+                    <option value="Completado">Completado</option>
+                    <option value="Cancelado">Cancelado</option>
+                </select>
+            </div>
+
+            <div class="botones">
+                <a th:href="@{/viajes}" class="cancelar">Cancelar</a>
+                <button type="submit">Guardar viaje</button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>

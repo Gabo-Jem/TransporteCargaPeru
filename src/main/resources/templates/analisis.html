@@ -1,0 +1,25 @@
+<div th:fragment="contenido">
+
+    <div class="page-title">Análisis de transporte</div>
+    <div class="page-description">
+        Procesamiento de datos mediante Apache Spark
+    </div>
+
+    <div class="dashboard-grid">
+
+        <div class="stat-card">
+            <div class="stat-label">Total de viajes registrados</div>
+
+            <div class="stat-value"
+                 th:text="${totalViajes}">
+                0
+            </div>
+
+            <div class="stat-description">
+                Registros procesados por Apache Spark
+            </div>
+        </div>
+
+    </div>
+
+</div>

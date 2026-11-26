@@ -1,0 +1,156 @@
+
+<div th:fragment="contenido">
+
+    <style>
+        .contenedor {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        .encabezado {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .encabezado h1 {
+            font-size: 25px;
+            margin-bottom: 8px;
+            color: #1e293b;
+        }
+
+        .descripcion {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .boton {
+            background: #2563eb;
+            color: white;
+            padding: 12px 18px;
+            text-decoration: none;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        .boton:hover {
+            background: #1d4ed8;
+        }
+
+        .tabla-contenedor {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th {
+            background: #1e293b;
+            color: white;
+            padding: 14px;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        td {
+            padding: 14px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 13px;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        .estado {
+            background: #dcfce7;
+            color: #166534;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .eliminar {
+            color: #dc2626;
+            text-decoration: none;
+        }
+
+        .vacio {
+            text-align: center;
+            color: #64748b;
+            padding: 30px;
+        }
+    </style>
+
+    <div class="contenedor">
+
+        <div class="encabezado">
+            <div>
+                <h1>Gestión de Viajes</h1>
+                <p class="descripcion">
+                    Registro y seguimiento del transporte de carga en el Perú.
+                </p>
+            </div>
+
+            <a th:href="@{/viajes/nuevo}" class="boton">
+                + Registrar viaje
+            </a>
+        </div>
+
+        <div class="tabla-contenedor">
+
+            <table>
+                <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Empresa</th>
+                    <th>Origen</th>
+                    <th>Destino</th>
+                    <th>Toneladas</th>
+                    <th>Distancia (km)</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                <tr th:each="viaje : ${viajes}">
+                    <td th:text="${viaje.codigoViaje}"></td>
+                    <td th:text="${viaje.empresa}"></td>
+                    <td th:text="${viaje.origen}"></td>
+                    <td th:text="${viaje.destino}"></td>
+                    <td th:text="${viaje.toneladasTransportadas}"></td>
+                    <td th:text="${viaje.distanciaKm}"></td>
+                    <td>
+                        <span class="estado" th:text="${viaje.estado}"></span>
+                    </td>
+                    <td>
+                        <a class="eliminar"
+                           th:href="@{/viajes/eliminar/{id}(id=${viaje.id})}"
+                           onclick="return confirm('¿Deseas eliminar este viaje?')">
+                            Eliminar
+                        </a>
+                    </td>
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(viajes)}">
+                    <td colspan="8" class="vacio">
+                        Todavía no hay viajes registrados.
+                    </td>
+                </tr>
+
+                </tbody>
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
